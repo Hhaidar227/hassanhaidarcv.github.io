@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Hassan Haidar – Full-Stack Web Developer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Hassan Haidar – Full-Stack Web Developer. Creator of a national Driving Test Simulator deployed across Lebanon. Available remote/on-site." />
+
+<style>
+  :root{
+    --bg: #070a13;
+    --card: rgba(255,255,255,0.06);
+    --card2: rgba(255,255,255,0.04);
+    --stroke: rgba(255,255,255,0.10);
+    --text: rgba(255,255,255,0.92);
+    --muted: rgba(255,255,255,0.68);
+    --muted2: rgba(255,255,255,0.55);
+    --accent: #38bdf8;
+    --accent2: #22c55e;
+    --shadow: 0 18px 45px rgba(0,0,0,0.35);
+    --radius: 18px;
+  }
+
+  *{ box-sizing: border-box; }
+  body{
+    margin:0;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+    background: radial-gradient(1200px 700px at 20% 10%, rgba(56,189,248,0.18), transparent 60%),
+                radial-gradient(1000px 600px at 80% 30%, rgba(34,197,94,0.12), transparent 55%),
+                radial-gradient(900px 600px at 50% 90%, rgba(99,102,241,0.10), transparent 60%),
+                var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  .container{
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 56px 18px 80px;
+  }
+
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--stroke);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    font-size: 13px;
+    backdrop-filter: blur(10px);
+  }
+
+  .hero{
+    display:grid;
+    grid-template-columns: 1.4fr 0.9fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 900px){
+    .hero{ grid-template-columns: 1fr; }
+  }
+
+  .hero-left{
+    padding: 26px;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+  }
+
+  h1{
+    font-size: clamp(34px, 4vw, 54px);
+    line-height: 1.06;
+    margin: 6px 0 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle{
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .headline{
+    margin: 0;
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .highlight{
+    color: white;
+    font-weight: 800;
+  }
+
+  .accent{
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .actions{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    text-decoration:none;
+    font-weight: 800;
+    font-size: 14px;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
+    user-select:none;
+    white-space: nowrap;
+  }
+
+  .btn:active{ transform: translateY(1px); }
+
+  .btn.primary{
+    background: linear-gradient(135deg, rgba(56,189,248,1), rgba(34,197,94,0.85));
+    color: #06101a;
+  }
+
+  .btn.secondary{
+    background: rgba(255,255,255,0.04);
+    border-color: var(--stroke);
+    color: var(--text);
+  }
+
+  .btn.secondary:hover{ background: rgba(255,255,255,0.06); }
+  .btn.primary:hover{ opacity: 0.95; }
+
+  .hero-right{
+    display:grid;
+    gap: 12px;
+  }
+
+  .stat-card{
+    padding: 18px;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,0.04);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+  }
+
+  .stat{
+    font-size: 28px;
+    font-weight: 900;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .stat span{ color: var(--accent); }
+  .stat-label{
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
+    font-size: 14px;
+  }
+
+  .section{
+    margin-top: 34px;
+  }
+
+  .section h2{
+    margin: 0 0 12px;
+    color: rgba(255,255,255,0.95);
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .card{
+    padding: 20px;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,0.04);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+  }
+
+  .grid{
+    display:grid;
+    gap: 14px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 900px){
+    .grid{ grid-template-columns: 1fr 1fr; }
+  }
+
+  ul{ margin: 10px 0 0; padding-left: 18px; }
+  li{ color: var(--muted); line-height: 1.7; margin: 6px 0; }
+
+  .title-row{
+    display:flex;
+    align-items:flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .h3{
+    margin: 0;
+    font-size: 16px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.95);
+  }
+
+  .date{
+    margin: 0;
+    color: var(--muted2);
+    font-size: 13px;
+    border: 1px solid var(--stroke);
+    background: rgba(255,255,255,0.03);
+    padding: 6px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .tags{ margin-top: 12px; display:flex; flex-wrap: wrap; gap: 8px; }
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--stroke);
+    background: rgba(255,255,255,0.03);
+    color: rgba(255,255,255,0.78);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .contact-lines a{
+    color: rgba(255,255,255,0.90);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(255,255,255,0.25);
+  }
+  .contact-lines a:hover{ border-bottom-color: rgba(255,255,255,0.5); }
+
+  .footer{
+    margin-top: 26px;
+    color: var(--muted2);
+    font-size: 13px;
+    text-align:center;
+  }
+</style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="topbar">
+      <div class="pill">📍 Lebanon · Available Remote / On-site</div>
+      <div class="pill">⚡ Product-Oriented · Security-Minded · Deployment Experience</div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-left">
+        <p class="subtitle">Full-Stack Web Developer · Product-Oriented Software Engineer</p>
+        <h1>Hassan Haidar</h1>
+
+        <p class="headline">
+          Creator of an <span class="highlight">officially accredited</span> national Driving Test Simulator,
+          deployed in <span class="accent">70+ driving schools</span> on
+          <span class="accent">150+ authorized PCs</span> across Lebanon.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" target="_blank"
+             href="https://wa.me/96176065181?text=Hi%20Hassan,%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20web%20developer%20position%20with%20you.%20Are%20you%20available%20for%20a%20quick%20call%3F">
+             WhatsApp Me
+          </a>
+
+          <a class="btn secondary" href="mailto:Hhaidar227@gmail.com">Email Me</a>
+
+          <a class="btn secondary" target="_blank" href="https://linkedin.com/in/hassan-haidar-fullstack">LinkedIn</a>
+
+          <!-- Download CV -->
+          <a class="btn secondary" href="Hassan%20Haidar%20Resume.pdf" download>
+            Download CV
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="stat-card">
+          <p class="stat"><span>70+</span></p>
+          <p class="stat-label">Driving schools using the simulator across Lebanon.</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat"><span>150+</span></p>
+          <p class="stat-label">Authorized PCs running the offline system.</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat"><span>PHP</span> · <span>SQL</span></p>
+          <p class="stat-label">Offline desktop-web systems + security-focused development.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="section">
+      <h2>Professional Summary</h2>
+      <div class="card">
+        <ul>
+          <li>Full-stack web developer and product-oriented software engineer with experience designing, securing, and commercializing production-ready systems.</li>
+          <li>Creator of an officially accredited national Driving Test Simulator deployed across Lebanon, improving student passing rates.</li>
+          <li>Strong expertise in PHP, SQL, offline desktop-web systems (PHP Desktop), and software security.</li>
+          <li>IT & Programming Instructor with UNICEF-affiliated youth programs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="section">
+      <h2>Selected Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="title-row">
+            <p class="h3">National Driving Test Simulator — Lebanon</p>
+            <p class="date">Production · Offline</p>
+          </div>
+          <p style="margin:0; color: var(--muted); line-height:1.7;">
+            Offline driving exam simulator built with PHP Desktop + SQLite. Deployed to 70+ driving schools and 150+ authorized PCs
+            across Lebanon (Nabatieh, Saida, Beirut, Tripoli). Implemented code obfuscation and MAC-address locking.
+          </p>
+          <div class="tags">
+            <span class="tag">PHP Desktop</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Offline Web App</span>
+            <span class="tag">Security</span>
+            <span class="tag">MAC Locking</span>
+            <span class="tag">Obfuscation</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title-row">
+            <p class="h3">Shopify E-Commerce — Laurice Fashion House</p>
+            <p class="date">Launch · UX</p>
+          </div>
+          <p style="margin:0; color: var(--muted); line-height:1.7;">
+            Designed and launched a luxury fashion e-commerce website using Shopify.
+            Led theme and domain purchase, requirements gathering, wireframing, full site structure and design,
+            deployed 80+ products, and implemented a custom Rent-to-Chat sales flow.
+          </p>
+          <div class="tags">
+            <span class="tag">Shopify</span>
+            <span class="tag">Theme Customization</span>
+            <span class="tag">E-Commerce</span>
+            <span class="tag">UX Structure</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="section">
+      <h2>Work Experience</h2>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="title-row">
+          <p class="h3">Freelance — Full-Stack Web Developer</p>
+          <p class="date">May 2023 – Present</p>
+        </div>
+        <ul>
+          <li>Designed and developed secure, responsive web applications from concept to deployment.</li>
+          <li>Built authentication systems and database-driven features using PHP and SQL.</li>
+          <li>Implemented security practices: hashing, validation, and SQL injection prevention.</li>
+          <li>Delivered complete client projects independently.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="title-row">
+          <p class="h3">UNICEF Makani Project | Mouvement Social — IT & Programming Instructor (YFS Facilitator)</p>
+          <p class="date">January 2024 – Present</p>
+        </div>
+        <ul>
+          <li>Taught full-stack web development (HTML, CSS, JavaScript, PHP, databases) and introductory programming in C++.</li>
+          <li>Designed hands-on exercises and mini-projects.</li>
+          <li>Simplified complex concepts for beginner learners.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="title-row">
+          <p class="h3">Exclusive Management | The Kode — Sales Consultant & Customer Service Agent</p>
+          <p class="date">January 2022 – November 2022</p>
+        </div>
+        <ul>
+          <li>Provided customer support, resolved issues efficiently, and supported sales operations.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="section">
+      <h2>Education</h2>
+      <div class="card">
+        <ul>
+          <li><b>B.S. Computer Science</b> — Lebanese International University (LIU), Beirut <span style="color:var(--muted2);">(Jan 2024 – Present)</span></li>
+          <li><b>B.S. Computer Engineering</b> — Antonine University, Baabda <span style="color:var(--muted2);">(Jan 2018 – Jan 2022)</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section">
+      <h2>Technical Skills</h2>
+      <div class="card">
+        <p style="margin:0 0 10px; color:var(--muted); line-height:1.7;"><b style="color:rgba(255,255,255,0.92);">Languages:</b> PHP, JavaScript, C++, HTML, CSS, SQL</p>
+        <p style="margin:0 0 10px; color:var(--muted); line-height:1.7;"><b style="color:rgba(255,255,255,0.92);">Frameworks & Platforms:</b> Laravel, Angular, Shopify</p>
+        <p style="margin:0 0 10px; color:var(--muted); line-height:1.7;"><b style="color:rgba(255,255,255,0.92);">Databases:</b> MySQL, SQLite</p>
+        <p style="margin:0 0 10px; color:var(--muted); line-height:1.7;"><b style="color:rgba(255,255,255,0.92);">Tools:</b> PHP Desktop, Apache, XAMPP, Git, Postman, Visual Studio</p>
+        <p style="margin:0; color:var(--muted); line-height:1.7;"><b style="color:rgba(255,255,255,0.92);">Security:</b> Password hashing, input validation, SQL injection prevention, code obfuscation, MAC-address locking</p>
+      </div>
+    </div>
+
+    <!-- CERTS -->
+    <div class="section">
+      <h2>Certifications</h2>
+      <div class="card">
+        <ul>
+          <li>Full-Stack Web Development Bootcamp (Youbee.ai)</li>
+          <li>Mobile Development Bootcamp (Flutter & Firebase)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="section">
+      <h2>Contact</h2>
+      <div class="card contact-lines">
+        <p style="margin:0; color:var(--muted); line-height:1.9;">
+          Email: <a href="mailto:Hhaidar227@gmail.com">Hhaidar227@gmail.com</a><br />
+          Phone/WhatsApp: <a target="_blank" href="https://wa.me/96176065181">+961 76 065 181</a><br />
+          LinkedIn: <a target="_blank" href="https://linkedin.com/in/hassan-haidar">linkedin.com/in/hassan-haidar</a><br />
+          Location: Lebanon — Available Remote / On-site
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">© <span id="y"></span> Hassan Haidar · Built for hiring</div>
+  </div>
+
+<script>
+  document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
