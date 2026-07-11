@@ -21,14 +21,22 @@
     --radius: 18px;
   }
 
-  *{ box-sizing: border-box; }
+  *{
+    box-sizing: border-box;
+  }
+
+  html{
+    scroll-behavior: smooth;
+  }
+
   body{
-    margin:0;
-    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
-    background: radial-gradient(1200px 700px at 20% 10%, rgba(56,189,248,0.18), transparent 60%),
-                radial-gradient(1000px 600px at 80% 30%, rgba(34,197,94,0.12), transparent 55%),
-                radial-gradient(900px 600px at 50% 90%, rgba(99,102,241,0.10), transparent 60%),
-                var(--bg);
+    margin: 0;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background:
+      radial-gradient(1200px 700px at 20% 10%, rgba(56,189,248,0.18), transparent 60%),
+      radial-gradient(1000px 600px at 80% 30%, rgba(34,197,94,0.12), transparent 55%),
+      radial-gradient(900px 600px at 50% 90%, rgba(99,102,241,0.10), transparent 60%),
+      var(--bg);
     color: var(--text);
     overflow-x: hidden;
   }
@@ -40,16 +48,16 @@
   }
 
   .topbar{
-    display:flex;
-    align-items:center;
+    display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 26px;
   }
 
   .pill{
-    display:inline-flex;
-    align-items:center;
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
     padding: 8px 12px;
     border: 1px solid var(--stroke);
@@ -60,24 +68,28 @@
     backdrop-filter: blur(10px);
   }
 
+  /* HERO */
   .hero{
-    display:grid;
-    grid-template-columns: 1.4fr 0.9fr;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
     gap: 16px;
     align-items: stretch;
   }
 
-  @media (max-width: 900px){
-    .hero{ grid-template-columns: 1fr; }
-  }
-
-  .hero-left{
-    padding: 26px;
+  .hero-left,
+  .profile-card{
     border: 1px solid var(--stroke);
     border-radius: var(--radius);
     background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
     box-shadow: var(--shadow);
     backdrop-filter: blur(12px);
+  }
+
+  .hero-left{
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   h1{
@@ -111,29 +123,31 @@
   }
 
   .actions{
-    display:flex;
+    display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 18px;
+    margin-top: 20px;
   }
 
   .btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     gap: 10px;
     padding: 12px 16px;
     border-radius: 12px;
     border: 1px solid transparent;
-    text-decoration:none;
+    text-decoration: none;
     font-weight: 800;
     font-size: 14px;
     transition: transform .15s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
-    user-select:none;
+    user-select: none;
     white-space: nowrap;
   }
 
-  .btn:active{ transform: translateY(1px); }
+  .btn:active{
+    transform: translateY(1px);
+  }
 
   .btn.primary{
     background: linear-gradient(135deg, rgba(56,189,248,1), rgba(34,197,94,0.85));
@@ -146,12 +160,127 @@
     color: var(--text);
   }
 
-  .btn.secondary:hover{ background: rgba(255,255,255,0.06); }
-  .btn.primary:hover{ opacity: 0.95; }
+  .btn.secondary:hover{
+    background: rgba(255,255,255,0.07);
+  }
 
-  .hero-right{
-    display:grid;
+  .btn.primary:hover{
+    opacity: 0.95;
+  }
+
+  /* PROFILE CARD */
+  .profile-card{
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .profile-topline{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 3px 11px;
+  }
+
+  .profile-status{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.82);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .status-dot{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent2);
+    box-shadow: 0 0 0 5px rgba(34,197,94,0.12);
+  }
+
+  .profile-location{
+    color: var(--muted2);
+    font-size: 12px;
+  }
+
+  .profile-image-wrap{
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 15px;
+    background: rgba(255,255,255,0.03);
+    aspect-ratio: 4 / 4.6;
+  }
+
+  .profile-image{
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: 50% 20%;
+    transition: transform .35s ease;
+  }
+
+  .profile-card:hover .profile-image{
+    transform: scale(1.025);
+  }
+
+  .profile-gradient{
+    position: absolute;
+    inset: auto 0 0;
+    height: 42%;
+    background: linear-gradient(to top, rgba(7,10,19,0.85), transparent);
+    pointer-events: none;
+  }
+
+  .profile-overlay{
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 13px;
+  }
+
+  .profile-overlay-title{
+    margin: 0 0 3px;
+    font-size: 17px;
+    font-weight: 900;
+    color: white;
+  }
+
+  .profile-overlay-role{
+    margin: 0;
+    color: rgba(255,255,255,0.74);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .profile-footer{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 2px 1px;
+  }
+
+  .profile-badge{
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--stroke);
+    background: rgba(255,255,255,0.035);
+    color: rgba(255,255,255,0.76);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* STATS */
+  .stats-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 12px;
+    margin-top: 16px;
   }
 
   .stat-card{
@@ -170,7 +299,10 @@
     letter-spacing: -0.02em;
   }
 
-  .stat span{ color: var(--accent); }
+  .stat span{
+    color: var(--accent);
+  }
+
   .stat-label{
     margin: 0;
     color: var(--muted);
@@ -178,6 +310,7 @@
     font-size: 14px;
   }
 
+  /* GENERAL SECTIONS */
   .section{
     margin-top: 34px;
   }
@@ -200,20 +333,25 @@
   }
 
   .grid{
-    display:grid;
+    display: grid;
     gap: 14px;
     grid-template-columns: 1fr;
   }
-  @media (min-width: 900px){
-    .grid{ grid-template-columns: 1fr 1fr; }
+
+  ul{
+    margin: 10px 0 0;
+    padding-left: 18px;
   }
 
-  ul{ margin: 10px 0 0; padding-left: 18px; }
-  li{ color: var(--muted); line-height: 1.7; margin: 6px 0; }
+  li{
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 6px 0;
+  }
 
   .title-row{
-    display:flex;
-    align-items:flex-start;
+    display: flex;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 10px;
     margin-bottom: 8px;
@@ -237,10 +375,16 @@
     white-space: nowrap;
   }
 
-  .tags{ margin-top: 12px; display:flex; flex-wrap: wrap; gap: 8px; }
+  .tags{
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   .tag{
-    display:inline-flex;
-    align-items:center;
+    display: inline-flex;
+    align-items: center;
     padding: 6px 10px;
     border-radius: 999px;
     border: 1px solid var(--stroke);
@@ -255,13 +399,97 @@
     text-decoration: none;
     border-bottom: 1px dashed rgba(255,255,255,0.25);
   }
-  .contact-lines a:hover{ border-bottom-color: rgba(255,255,255,0.5); }
+
+  .contact-lines a:hover{
+    border-bottom-color: rgba(255,255,255,0.5);
+  }
 
   .footer{
     margin-top: 26px;
     color: var(--muted2);
     font-size: 13px;
-    text-align:center;
+    text-align: center;
+  }
+
+  /* RESPONSIVE */
+  @media (min-width: 900px){
+    .grid{
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 900px){
+    .hero{
+      grid-template-columns: 1fr;
+    }
+
+    .profile-card{
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .profile-image-wrap{
+      aspect-ratio: 16 / 11;
+    }
+
+    .stats-grid{
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 620px){
+    .container{
+      padding: 28px 14px 60px;
+    }
+
+    .topbar{
+      align-items: stretch;
+      flex-direction: column;
+      margin-bottom: 18px;
+    }
+
+    .pill{
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .hero-left{
+      padding: 22px;
+    }
+
+    .headline{
+      font-size: 16px;
+    }
+
+    .actions{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .btn{
+      width: 100%;
+      padding: 12px 10px;
+    }
+
+    .profile-image-wrap{
+      aspect-ratio: 4 / 4.2;
+    }
+
+    .title-row{
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .date{
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 430px){
+    .actions{
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 </head>
@@ -276,8 +504,10 @@
 
     <!-- HERO -->
     <div class="hero">
+
       <div class="hero-left">
         <p class="subtitle">Full-Stack Web Developer · Product-Oriented Software Engineer</p>
+
         <h1>Hassan Haidar</h1>
 
         <p class="headline">
@@ -287,47 +517,120 @@
         </p>
 
         <div class="actions">
-          <a class="btn primary" target="_blank"
-             href="https://wa.me/96176065181?text=Hi%20Hassan,%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20web%20developer%20position%20with%20you.%20Are%20you%20available%20for%20a%20quick%20call%3F">
-             WhatsApp Me
+          <a
+            class="btn primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://wa.me/96176065181?text=Hi%20Hassan,%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20web%20developer%20position%20with%20you.%20Are%20you%20available%20for%20a%20quick%20call%3F"
+          >
+            WhatsApp Me
           </a>
 
-          <a class="btn secondary" href="mailto:Hhaidar227@gmail.com">Email Me</a>
+          <a class="btn secondary" href="mailto:Hhaidar227@gmail.com">
+            Email Me
+          </a>
 
-          <a class="btn secondary" target="_blank" href="https://linkedin.com/in/hassan-haidar-fullstack">LinkedIn</a>
+          <a
+            class="btn secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://linkedin.com/in/hassan-haidar-fullstack"
+          >
+            LinkedIn
+          </a>
 
-          <!-- Download CV -->
           <a class="btn secondary" href="Hassan%20Haidar%20Resume.pdf" download>
             Download CV
           </a>
         </div>
       </div>
 
-      <div class="hero-right">
-        <div class="stat-card">
-          <p class="stat"><span>70+</span></p>
-          <p class="stat-label">Driving schools using the simulator across Lebanon.</p>
+      <div class="profile-card">
+        <div class="profile-topline">
+          <div class="profile-status">
+            <span class="status-dot"></span>
+            Available for opportunities
+          </div>
+
+          <div class="profile-location">Lebanon</div>
         </div>
-        <div class="stat-card">
-          <p class="stat"><span>150+</span></p>
-          <p class="stat-label">Authorized PCs running the offline system.</p>
+
+        <div class="profile-image-wrap">
+          <img
+            src="hassan-profile.webp"
+            alt="Hassan Haidar"
+            class="profile-image"
+          />
+
+          <div class="profile-gradient"></div>
+
+          <div class="profile-overlay">
+            <p class="profile-overlay-title">Hassan Haidar</p>
+            <p class="profile-overlay-role">
+              Full-Stack Developer · Software Engineer
+            </p>
+          </div>
         </div>
-        <div class="stat-card">
-          <p class="stat"><span>PHP</span> · <span>SQL</span></p>
-          <p class="stat-label">Offline desktop-web systems + security-focused development.</p>
+
+        <div class="profile-footer">
+          <span class="profile-badge">Full-Stack</span>
+          <span class="profile-badge">Product Builder</span>
+          <span class="profile-badge">Deployment Experience</span>
         </div>
       </div>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <p class="stat"><span>70+</span></p>
+        <p class="stat-label">
+          Driving schools using the simulator across Lebanon.
+        </p>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat"><span>150+</span></p>
+        <p class="stat-label">
+          Authorized PCs running the offline system.
+        </p>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat"><span>PHP</span> · <span>SQL</span></p>
+        <p class="stat-label">
+          Offline desktop-web systems + security-focused development.
+        </p>
+      </div>
+
     </div>
 
     <!-- SUMMARY -->
     <div class="section">
       <h2>Professional Summary</h2>
+
       <div class="card">
         <ul>
-          <li>Full-stack web developer and product-oriented software engineer with experience designing, securing, and commercializing production-ready systems.</li>
-          <li>Creator of an officially accredited national Driving Test Simulator deployed across Lebanon, improving student passing rates.</li>
-          <li>Strong expertise in PHP, SQL, offline desktop-web systems (PHP Desktop), and software security.</li>
-          <li>IT & Programming Instructor with UNICEF-affiliated youth programs.</li>
+          <li>
+            Full-stack web developer and product-oriented software engineer with experience
+            designing, securing, and commercializing production-ready systems.
+          </li>
+
+          <li>
+            Creator of an officially accredited national Driving Test Simulator deployed
+            across Lebanon, improving student passing rates.
+          </li>
+
+          <li>
+            Strong expertise in PHP, SQL, offline desktop-web systems (PHP Desktop),
+            and software security.
+          </li>
+
+          <li>
+            IT & Programming Instructor with UNICEF-affiliated youth programs.
+          </li>
         </ul>
       </div>
     </div>
@@ -335,16 +638,22 @@
     <!-- PROJECTS -->
     <div class="section">
       <h2>Selected Projects</h2>
+
       <div class="grid">
+
         <div class="card">
           <div class="title-row">
             <p class="h3">National Driving Test Simulator — Lebanon</p>
             <p class="date">Production · Offline</p>
           </div>
-          <p style="margin:0; color: var(--muted); line-height:1.7;">
-            Offline driving exam simulator built with PHP Desktop + SQLite. Deployed to 70+ driving schools and 150+ authorized PCs
-            across Lebanon (Nabatieh, Saida, Beirut, Tripoli). Implemented code obfuscation and MAC-address locking.
+
+          <p style="margin:0; color:var(--muted); line-height:1.7;">
+            Offline driving exam simulator built with PHP Desktop + SQLite.
+            Deployed to 70+ driving schools and 150+ authorized PCs across Lebanon
+            (Nabatieh, Saida, Beirut, Tripoli). Implemented code obfuscation and
+            MAC-address locking.
           </p>
+
           <div class="tags">
             <span class="tag">PHP Desktop</span>
             <span class="tag">SQLite</span>
@@ -360,11 +669,14 @@
             <p class="h3">Shopify E-Commerce — Laurice Fashion House</p>
             <p class="date">Launch · UX</p>
           </div>
-          <p style="margin:0; color: var(--muted); line-height:1.7;">
+
+          <p style="margin:0; color:var(--muted); line-height:1.7;">
             Designed and launched a luxury fashion e-commerce website using Shopify.
-            Led theme and domain purchase, requirements gathering, wireframing, full site structure and design,
-            deployed 80+ products, and implemented a custom Rent-to-Chat sales flow.
+            Led theme and domain purchase, requirements gathering, wireframing,
+            full site structure and design, deployed 80+ products, and implemented
+            a custom Rent-to-Chat sales flow.
           </p>
+
           <div class="tags">
             <span class="tag">Shopify</span>
             <span class="tag">Theme Customization</span>
@@ -372,6 +684,7 @@
             <span class="tag">UX Structure</span>
           </div>
         </div>
+
       </div>
     </div>
 
@@ -384,6 +697,7 @@
           <p class="h3">Freelance — Full-Stack Web Developer</p>
           <p class="date">May 2023 – Present</p>
         </div>
+
         <ul>
           <li>Designed and developed secure, responsive web applications from concept to deployment.</li>
           <li>Built authentication systems and database-driven features using PHP and SQL.</li>
@@ -394,23 +708,38 @@
 
       <div class="card" style="margin-top:14px;">
         <div class="title-row">
-          <p class="h3">UNICEF Makani Project | Mouvement Social — IT & Programming Instructor (YFS Facilitator)</p>
+          <p class="h3">
+            UNICEF Makani Project | Mouvement Social — IT & Programming Instructor (YFS Facilitator)
+          </p>
+
           <p class="date">January 2024 – Present</p>
         </div>
+
         <ul>
-          <li>Taught full-stack web development (HTML, CSS, JavaScript, PHP, databases) and introductory programming in C++.</li>
+          <li>
+            Taught full-stack web development (HTML, CSS, JavaScript, PHP, databases)
+            and introductory programming in C++.
+          </li>
+
           <li>Designed hands-on exercises and mini-projects.</li>
+
           <li>Simplified complex concepts for beginner learners.</li>
         </ul>
       </div>
 
       <div class="card" style="margin-top:14px;">
         <div class="title-row">
-          <p class="h3">Exclusive Management | The Kode — Sales Consultant & Customer Service Agent</p>
+          <p class="h3">
+            Exclusive Management | The Kode — Sales Consultant & Customer Service Agent
+          </p>
+
           <p class="date">January 2022 – November 2022</p>
         </div>
+
         <ul>
-          <li>Provided customer support, resolved issues efficiently, and supported sales operations.</li>
+          <li>
+            Provided customer support, resolved issues efficiently, and supported sales operations.
+          </li>
         </ul>
       </div>
     </div>
@@ -418,10 +747,18 @@
     <!-- EDUCATION -->
     <div class="section">
       <h2>Education</h2>
+
       <div class="card">
         <ul>
-          <li><b>B.S. Computer Science</b> — Lebanese International University (LIU), Beirut <span style="color:var(--muted2);">(Jan 2024 – Present)</span></li>
-          <li><b>B.S. Computer Engineering</b> — Antonine University, Baabda <span style="color:var(--muted2);">(Jan 2018 – Jan 2022)</span></li>
+          <li>
+            <b>B.S. Computer Science</b> — Lebanese International University (LIU), Beirut
+            <span style="color:var(--muted2);">(Jan 2024 – Present)</span>
+          </li>
+
+          <li>
+            <b>B.S. Computer Engineering</b> — Antonine University, Baabda
+            <span style="color:var(--muted2);">(Jan 2018 – Jan 2022)</span>
+          </li>
         </ul>
       </div>
     </div>
@@ -429,18 +766,42 @@
     <!-- SKILLS -->
     <div class="section">
       <h2>Technical Skills</h2>
+
       <div class="card">
-        <p style="margin:0 0 10px; color:var(--muted); line-height:1.7;"><b style="color:rgba(255,255,255,0.92);">Languages:</b> PHP, JavaScript, C++, HTML, CSS, SQL</p>
-        <p style="margin:0 0 10px; color:var(--muted); line-height:1.7;"><b style="color:rgba(255,255,255,0.92);">Frameworks & Platforms:</b> Laravel, Angular, Shopify</p>
-        <p style="margin:0 0 10px; color:var(--muted); line-height:1.7;"><b style="color:rgba(255,255,255,0.92);">Databases:</b> MySQL, SQLite</p>
-        <p style="margin:0 0 10px; color:var(--muted); line-height:1.7;"><b style="color:rgba(255,255,255,0.92);">Tools:</b> PHP Desktop, Apache, XAMPP, Git, Postman, Visual Studio</p>
-        <p style="margin:0; color:var(--muted); line-height:1.7;"><b style="color:rgba(255,255,255,0.92);">Security:</b> Password hashing, input validation, SQL injection prevention, code obfuscation, MAC-address locking</p>
+
+        <p style="margin:0 0 10px; color:var(--muted); line-height:1.7;">
+          <b style="color:rgba(255,255,255,0.92);">Languages:</b>
+          PHP, JavaScript, C++, HTML, CSS, SQL
+        </p>
+
+        <p style="margin:0 0 10px; color:var(--muted); line-height:1.7;">
+          <b style="color:rgba(255,255,255,0.92);">Frameworks & Platforms:</b>
+          Laravel, Angular, Shopify
+        </p>
+
+        <p style="margin:0 0 10px; color:var(--muted); line-height:1.7;">
+          <b style="color:rgba(255,255,255,0.92);">Databases:</b>
+          MySQL, SQLite
+        </p>
+
+        <p style="margin:0 0 10px; color:var(--muted); line-height:1.7;">
+          <b style="color:rgba(255,255,255,0.92);">Tools:</b>
+          PHP Desktop, Apache, XAMPP, Git, Postman, Visual Studio
+        </p>
+
+        <p style="margin:0; color:var(--muted); line-height:1.7;">
+          <b style="color:rgba(255,255,255,0.92);">Security:</b>
+          Password hashing, input validation, SQL injection prevention,
+          code obfuscation, MAC-address locking
+        </p>
+
       </div>
     </div>
 
-    <!-- CERTS -->
+    <!-- CERTIFICATIONS -->
     <div class="section">
       <h2>Certifications</h2>
+
       <div class="card">
         <ul>
           <li>Full-Stack Web Development Bootcamp (Youbee.ai)</li>
@@ -452,21 +813,51 @@
     <!-- CONTACT -->
     <div class="section">
       <h2>Contact</h2>
+
       <div class="card contact-lines">
         <p style="margin:0; color:var(--muted); line-height:1.9;">
-          Email: <a href="mailto:Hhaidar227@gmail.com">Hhaidar227@gmail.com</a><br />
-          Phone/WhatsApp: <a target="_blank" href="https://wa.me/96176065181">+961 76 065 181</a><br />
-          LinkedIn: <a target="_blank" href="https://linkedin.com/in/hassan-haidar">linkedin.com/in/hassan-haidar</a><br />
+
+          Email:
+          <a href="mailto:Hhaidar227@gmail.com">
+            Hhaidar227@gmail.com
+          </a>
+          <br />
+
+          Phone/WhatsApp:
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://wa.me/96176065181"
+          >
+            +961 76 065 181
+          </a>
+          <br />
+
+          LinkedIn:
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://linkedin.com/in/hassan-haidar-fullstack"
+          >
+            linkedin.com/in/hassan-haidar-fullstack
+          </a>
+          <br />
+
           Location: Lebanon — Available Remote / On-site
+
         </p>
       </div>
     </div>
 
-    <div class="footer">© <span id="y"></span> Hassan Haidar · Built for hiring</div>
+    <div class="footer">
+      © <span id="y"></span> Hassan Haidar · Built for hiring
+    </div>
+
   </div>
 
 <script>
   document.getElementById("y").textContent = new Date().getFullYear();
 </script>
+
 </body>
 </html>
